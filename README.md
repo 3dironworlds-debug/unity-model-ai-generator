@@ -6,13 +6,13 @@
 
 A dependency-free, bilingual browser application that helps Unity game developers draft C# AI scripts using a local OpenAI-compatible language-model server. It is a **code generator**, not a trained ML model, Unity package, or 3D asset generator.
 
-## Screenshots
+## Screenshots — English and Persian
 
-Actual English and Persian interfaces rendered in Chromium from the application source. No live AI inference was used for the screenshots.
+Actual English and Persian interfaces rendered in Chromium from the application source. No live AI inference was used for the screenshots. Run the browser test to refresh the gallery for the current version.
 
-| English (LTR) | Persian (RTL) |
-| --- | --- |
-| ![English interface](assets/interface-en.png) | ![Persian interface](assets/interface-fa.png) |
+![English interface](assets/interface-en.png)
+
+[Persian interface (RTL)](assets/interface-fa.png) · [Bilingual screenshot gallery](assets/SCREENSHOTS.md) · [Persian README](README.fa.md)
 
 The output panel below shows a **mock API response used for browser testing**, not a live model result or a Unity-compiled script.
 
@@ -66,7 +66,7 @@ node --test tests/core.test.js
 node --check app.js
 ```
 
-10 unit tests cover templates, bilingual prompts, validation, response extraction and ZIP structure. Seven browser scenario groups passed using Chromium with actual source inlined into a test page and mocked fetch responses, including ZIP content/CRC, partial failures, cancellation and RTL mobile layout. See [test report](docs/TESTING.md). Live inference, C# compilation in Unity, CORS on a real endpoint, and Windows publication have not been verified. Generated C# is untrusted source; the app does not execute it.
+13 unit tests passed in the preparation environment, including endpoint transport policy, expected C# type and bilingual catalog checks. The expanded browser suite exercises the actual application on loopback with mocked requests; see [test report](docs/TESTING.md) for what was and was not executed. Live inference, C# compilation in Unity, CORS on a real endpoint, and Windows publication have not been verified. Generated C# is untrusted source; the app does not execute it.
 
 ## About the creator & AI-assisted development
 
@@ -82,7 +82,7 @@ Human Engineering × Artificial Intelligence
 
 ## Limitations and security
 
-The generator cannot guarantee correct or compilable code, algorithm quality, model compatibility or consistent multi-file outputs. Templates are prompts, not certified implementations. Never execute generated code without review. API keys are held in the page only and sent to the chosen endpoint; prompts and core source are sent to that endpoint too. Remote endpoints require confirmation; only use trusted servers and HTTPS for remote credentials. Avoid sending confidential game code or secrets. Browser CORS and server limits apply. Not affiliated with or endorsed by Unity or OpenAI.
+The generator cannot guarantee correct or compilable code, algorithm quality, model compatibility or consistent multi-file outputs. Templates are prompts, not certified implementations. Never execute generated code without review. API keys are held in the page only and sent to the chosen endpoint; prompts and core source are sent to that endpoint too. Non-loopback endpoints must use HTTPS and require confirmation. Redirects are rejected, browser credentials and referrers are omitted, and the optional API key is transmitted only to the explicitly selected endpoint. Use trusted servers. Avoid sending confidential game code or secrets. Browser CORS and server limits apply. Not affiliated with or endorsed by Unity or OpenAI.
 
 ## License
 

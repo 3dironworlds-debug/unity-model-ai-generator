@@ -1,22 +1,24 @@
-# Verification report
+# Verification report — v1.0.1
 
-## Passed in preparation environment
+## Preparation
 
-- `node --test tests/core.test.js`: 10/10 passed with Node 22.
-- `node --check app.js`, `core.js`, `catalog.js`: passed.
-- Chromium test harness rendered the exact app markup, styles and scripts inline (direct file and local URL navigation were blocked by environment policy). The fetch function was replaced with deterministic test responses. Seven scenario groups passed:
-  1. Bilingual switching, RTL direction, two-file generation, dependent prompt and actual interface capture.
-  2. Downloaded ZIP opened with Python zipfile, checked filenames, contents and CRC.
-  3. No-output and empty custom request validation.
-  4. HTTP failure after first file preserves completed source.
-  5. Stale output cleared and truncated response rejected.
-  6. Cancellation of pending request.
-  7. RTL layout at 390px viewport with no horizontal page overflow.
+- Original version: 10/10 Node unit tests passed.
+- Updated version: 13/13 Node unit tests passed, including transport security, localized key coverage and the expected C# type heuristic.
+- JavaScript syntax checked.
+- The previous release included actual browser captures made with mock API responses. The current environment could not launch Chromium and its browser download was blocked. The updated browser suite and capture tool must be executed on Windows or CI before the update is published. No new browser-pass result is claimed here.
 
-The screenshots are captures of rendered application source. The output screenshot contains an intentionally small mock response, not a live model result or compiled Unity code. Browser persistence after reload was not tested because navigation was blocked. The source handles browser storage availability defensively.
+## Reproduce the browser checks and actual screenshots
+
+Install Playwright in a Python environment, then run:
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser_mock.py
+```
+
+On Windows the test uses installed Microsoft Edge through the Playwright channel when available (set `CHROMIUM_PATH` to an alternate Chromium executable if needed). The harness serves the real project on an isolated loopback port and replaces only the inference fetch with deterministic fixture responses. It captures the actual interfaces in English and Persian; generated-code images are mock responses, not live inference or compiled Unity code.
 
 ## Not verified
 
-Live inference with llama.cpp/Strata, actual server CORS and authentication, C# compilation and algorithm correctness in Unity, physical Windows environment and GitHub publishing. The included PowerShell script is adapted from the previously used publication workflow; execute it on Windows to publish, then verify the repository.
-
-To reproduce the mock browser scenarios, install Python Playwright and its Chromium browser, then run `python tests/browser_mock.py`. Set `CHROMIUM_PATH` if using an existing Chromium executable. The test refreshes screenshots.
+Live model inference (including Strata), real endpoint CORS and authentication, Unity compilation, algorithm accuracy, and the publishing script on Windows. The publisher runs the Node tests and browser suite before pushing, and waits for GitHub Actions before release creation.

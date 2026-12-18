@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.1 — Bilingual status and endpoint security
+
+- Require HTTPS for non-loopback endpoints; reject redirects and omit ambient browser credentials/referrer.
+- Keep failure details localized when switching interface languages. Translate the footer slogan.
+- Check the expected C# type name before adding an output file; still not a compiler.
+- Strengthen automated endpoint, catalog, cancellation and browser scenario checks.
+- Refresh the branded banner and support reproducible bilingual screenshot capture.
+
+
 ## v1.0.0 — Bilingual development release
 
 - English and Persian UI, catalog and prompts; RTL/LTR and language preference.

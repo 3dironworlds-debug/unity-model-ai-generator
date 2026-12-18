@@ -1,5 +1,5 @@
-name: Core tests
-on: [push, pull_request]
+name: Core and browser tests
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -11,4 +11,14 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/core.test.js
-      - run: node --check app.js
+      - run: node --check app.js && node --check core.js && node --check catalog.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_mock.py --output-dir "${{ runner.temp }}/unity-screenshots"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilingual-browser-screenshots
+          path: ${{ runner.temp }}/unity-screenshots/
